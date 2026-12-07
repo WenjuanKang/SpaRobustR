@@ -1,4 +1,4 @@
-# SpaRobustR
+# SpaRobustR <img src="logo.png" align="right" width="145" alt="SpaRobustR hexagonal logo" />
 
 **Analytical sensitivity analysis of spatial cellular associations to cell-type label changes.**
 
@@ -85,6 +85,20 @@ The package does not infer true labels, actual misclassification rates, uncertai
 - The original core package passed `R CMD check --no-manual --no-vignettes` on R 4.3.1 / Ubuntu 20.04.6 and regression against 72,390 previously computed ROI records.
 
 The lung validation is based on one external section, not independent patients. Alternative annotations are not ground truth. Cross-platform CI has been triggered, but complete logs for the updated package are pending. See [analysis/README.md](analysis/README.md) for the development workflow, data sources, and remaining reproducibility tasks. Raw external datasets are not distributed with the package.
+
+### Held-out annotation comparison
+
+In the STHELAR lung section, spatial hold-out validation was evaluated on 380 eligible associations across 41 regions, restricted to cell categories shared by both annotation methods (radius: 35 µm; minimum absolute effect: 0.25). The target is the association score computed from alternative annotations, not a ground-truth label.
+
+| Method | MAE (lower is better) | Balanced accuracy |
+| --- | ---: | ---: |
+| SpaRobustR | 0.368 | 82.82% |
+| Rate matched | 0.461 | 79.37% |
+| Uniform (target support) | 0.521 | 71.88% |
+| Uniform | 0.539 | 70.87% |
+| No change | 0.607 | 50.00% |
+
+Compared with the rate-matched baseline, the full transition matrix reduced pooled MAE by 20.17%. These are descriptive within-section results; the regions are not independent patients.
 
 ## Authors and maintenance
 
