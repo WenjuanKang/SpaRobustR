@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use SpaRobustR, please cite the corresponding released software version. This repository is currently a private release candidate."
+title: "SpaRobustR: analytical sensitivity analysis of spatial cellular associations to cell-type label changes"
+type: software
+version: "0.1.0"
+authors:
+  - given-names: Wenjuan
+    family-names: Kang
+    email: kwj518@163.com
+  - given-names: Jiajian
+    family-names: Hu
+repository-code: https://github.com/WenjuanKang/SpaRobustR
+license: MIT

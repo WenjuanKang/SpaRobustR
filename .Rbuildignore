@@ -2,3 +2,5 @@
 ^\.gitignore$
 ^analysis$
 ^RELEASE_CHECKLIST\.md$
+^CITATION\.cff$
+^LICENSE\.md$

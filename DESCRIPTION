@@ -2,13 +2,18 @@ Package: SpaRobustR
 Type: Package
 Title: Sensitivity Analysis of Spatial Cellular Associations to Label Changes
 Version: 0.1.0
-Authors@R: person("Package", "Maintainer", email = "maintainer@example.org", role = c("aut", "cre"))
+Authors@R: c(
+    person("Wenjuan", "Kang", email = "kwj518@163.com",
+        role = c("aut", "cre", "cph")),
+    person("Jiajian", "Hu", role = "aut"))
 Description: Computes spatial edge enrichment and propagates specified cell-type
     label transition probabilities analytically using aggregated edge counts.
     Estimates scenario-specific mean-count effect and support breakdown
     boundaries on fixed spatial graphs. Provides tools for evaluating
     sensitivity to label disagreement, rather than estimating true labels.
 License: MIT + file LICENSE
+URL: https://github.com/WenjuanKang/SpaRobustR
+BugReports: https://github.com/WenjuanKang/SpaRobustR/issues
 Encoding: UTF-8
 Depends: R (>= 4.3.0)
 Imports: dbscan, stats, utils
