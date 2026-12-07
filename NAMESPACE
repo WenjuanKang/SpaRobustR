@@ -1,0 +1,8 @@
+export(sr_simulate)
+export(sr_prepare)
+export(sr_uniform)
+export(sr_fit_transition)
+export(sr_predict)
+export(sr_frontier)
+importFrom(stats,runif)
+importFrom(utils,head,tail)

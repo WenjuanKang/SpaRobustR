@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+*.Rcheck/
+*.tar.gz
+analysis/day*_data/
+analysis/day*_results/
+analysis/pilot_results/
+analysis/stage2_library/
+analysis/stage2_results/
