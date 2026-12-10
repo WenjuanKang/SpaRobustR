@@ -1,52 +1,71 @@
-# SpaRobustR <img src="logo.png" align="right" width="145" alt="SpaRobustR hexagonal logo" />
 
-**Analytical sensitivity analysis of spatial cellular associations to cell-type label changes.**
+# SpaRobustR <img src="logo.png" align="right" width="150" alt="SpaRobustR logo"/>
+
+**Quantifying the robustness of spatial cellular associations to annotation uncertainty with SpaRobustR**
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![R](https://img.shields.io/badge/R-%E2%89%A5%204.3-276DC3)
+![R](https://img.shields.io/badge/R-%E2%89%A54.3.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![R-CMD-check](https://github.com/WenjuanKang/SpaRobustR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/WenjuanKang/SpaRobustR/actions)
 
-**Development status:** private release candidate (not yet public). No release DOI has been assigned.
+> Development status: private release candidate. The public software release and permanent archival DOI are pending.
 
 ## Overview
 
-SpaRobustR is an R package for quantifying how specified cell-type label transitions affect spatial cellular associations on a fixed spatial graph. It propagates expected edge counts analytically and estimates scenario-specific breakdown frontiers for effect size and expected edge support.
+SpaRobustR is an R package for quantifying the robustness of spatial cellular associations to cell-type annotation uncertainty.
 
-## Features
+It analytically propagates specified cell-type label transitions through a fixed spatial graph and identifies scenario-specific breakdown thresholds at which spatial associations no longer satisfy predefined effect or expected-count support criteria.
 
-- Matrix-based analytical propagation of label-transition probabilities.
-- Uniform and directional sensitivity scenarios, with absolute and relative effect thresholds.
-- Transition matrix estimation from paired cell-type annotations.
-- Distinct effect and support breakdown boundaries, including right-censoring.
-- Reproducible development benchmarks and core mathematical tests.
+SpaRobustR is designed for downstream sensitivity analysis rather than cell-type annotation or correction of cell identities.
+
+## Key features
+
+- Matrix-based analytical propagation of cell-type label transitions.
+- Uniform and directional annotation perturbation scenarios.
+- Absolute and relative effect-retention thresholds.
+- Scenario-specific effect and support breakdown boundaries.
+- Empirical transition-matrix estimation from paired annotations.
+- Prediction of alternative-annotation spatial association scores.
+- Explicit treatment of right-censored breakdown thresholds.
+- Numerical validation and reproducible research workflows.
 
 ## Installation
 
-Requires R >= 4.3 and `dbscan`. Install `dbscan` if needed:
+SpaRobustR requires R >= 4.3.0.
+
+Install the required dependency:
 
 ```r
 install.packages("dbscan")
 ```
 
-From an authorized local checkout or extracted repository root, run in a terminal:
+For the current private release candidate, install from an authorized local repository checkout:
 
-```sh
+```bash
 R CMD INSTALL .
 ```
 
-The GitHub repository is currently private; public installation instructions will be finalized at release.
+Public GitHub installation instructions will be finalized when version 0.1.0 is released.
 
 ## Quick start
 
 ```r
 library(SpaRobustR)
 
+# Generate a simulated spatial dataset
 d <- sr_simulate(n = 5000, seed = 42)
+
+# Construct and aggregate the spatial graph
 b <- sr_prepare(d, radius = 35)
+
+# Define a uniform annotation transition
 Q <- sr_uniform(b$types, p = 0.10)
+
+# Predict spatial association scores
 result <- sr_predict(b, Q)
 result$score
 
+# Estimate directional breakdown thresholds
 frontier <- sr_frontier(
   b,
   directions = data.frame(from = "A", to = "B"),
@@ -55,64 +74,174 @@ frontier <- sr_frontier(
   retained_fraction = 0.50,
   min_cells = 30
 )
+
 head(frontier)
 ```
 
-Provide one tissue section at a time, with numeric `x` and `y` coordinates in consistent physical units and a `cell_type` column. Optional `cell_id` and `sample_id` columns are checked when provided. Use `sr_fit_transition(reference, alternative)` to estimate a row-stochastic transition matrix from paired labels; use independent calibration data when evaluating predictions.
+## Input data
+
+Provide one tissue section at a time with the following columns:
+
+| Column | Description |
+|---|---|
+| x | Numeric spatial x coordinate |
+| y | Numeric spatial y coordinate |
+| cell_type | Reference cell-type annotation |
+| cell_id | Optional unique cell identifier |
+| sample_id | Optional sample identifier |
+
+Spatial coordinates and neighborhood radii must use consistent physical units.
+
+Use `sr_fit_transition(reference, alternative)` to estimate transition probabilities from paired annotations. Independent calibration data should be used when evaluating prediction performance.
 
 ## Main functions
 
 | Function | Purpose |
-| --- | --- |
+|---|---|
 | `sr_simulate()` | Generate simulated spatial cell data |
-| `sr_prepare()` | Build the spatial graph and aggregate edge counts |
-| `sr_uniform()` | Define a uniform label transition matrix |
+| `sr_prepare()` | Construct the spatial graph and aggregate edge counts |
+| `sr_uniform()` | Define uniform label-transition probabilities |
 | `sr_fit_transition()` | Estimate transitions from paired annotations |
-| `sr_predict()` | Predict expected edge counts and association scores |
-| `sr_frontier()` | Estimate scenario-specific effect and support breakdown boundaries |
+| `sr_predict()` | Predict expected counts and spatial association scores |
+| `sr_frontier()` | Estimate effect and support breakdown thresholds |
 
-## Method and scope
+## Analytical framework
 
-The graph is held fixed. For independent per-cell label transitions, the expected directed edge-count matrices are `t(Q) %*% O %*% Q` and `t(Q) %*% E %*% Q`. The association score is the pseudocount-adjusted log2 ratio of these expected counts, not the expected log ratio. Frontiers are scenario-specific and right-censored when no failure occurs in the feasible domain. Distinct label sets are supported by `sr_predict()`; `sr_frontier()` evaluates specified uniform or one-way transfers within observed reference types.
+SpaRobustR represents cell-type annotation perturbations using a row-stochastic transition matrix Q.
 
-The package does not infer true labels, actual misclassification rates, uncertainty intervals, spatially correlated label errors, or biological causation. Disagreement between annotation methods is not proof of misclassification.
+Under independent, class-homogeneous label transitions, expected observed and null edge counts are propagated analytically:
 
-## Development validation
+```r
+O_perturbed <- t(Q) %*% O %*% Q
+E_perturbed <- t(Q) %*% E %*% Q
+```
 
-- Simulated datasets: 5,000–100,000 cells.
-- Breast cancer Xenium: 167,780 cells; 8,052-cell pilot ROI and whole-section analyses.
-- STHELAR lung cancer Xenium: 161,000 cells; 160,448 paired annotations and within-section spatial hold-out validation.
-- The original core package passed `R CMD check --no-manual --no-vignettes` on R 4.3.1 / Ubuntu 20.04.6 and regression against 72,390 previously computed ROI records.
+The mean-count enrichment score is defined as the pseudocount-adjusted log2 ratio of these expected counts.
 
-The lung validation is based on one external section, not independent patients. Alternative annotations are not ground truth. Cross-platform CI has been triggered, but complete logs for the updated package are pending. See [analysis/README.md](analysis/README.md) for the development workflow, data sources, and remaining reproducibility tasks. Raw external datasets are not distributed with the package.
+The breakdown threshold identifies the first perturbation boundary at which a predefined effect or expected-count support criterion fails.
 
-### Held-out annotation comparison
+This framework avoids repeated cell-level graph operations during scenario evaluation.
 
-In the STHELAR lung section, spatial hold-out validation was evaluated on 380 eligible associations across 41 regions, restricted to cell categories shared by both annotation methods (radius: 35 µm; minimum absolute effect: 0.25). The target is the association score computed from alternative annotations, not a ground-truth label.
+## Research validation
 
-| Method | MAE (lower is better) | Balanced accuracy |
-| --- | ---: | ---: |
+SpaRobustR was evaluated using simulated spatial datasets and two public Xenium tissue sections.
+
+### Numerical validation
+
+- Simulated datasets containing 5,000, 20,000 and 100,000 cells.
+- Monte Carlo validation of analytical mean-count enrichment.
+- Direct cell-level versus aggregated matrix comparisons.
+- Maximum absolute enrichment-score discrepancy of 1.87e-13 across 16 uniform-transition test conditions.
+- Core mathematical tests and regression against 72,390 previously computed ROI records.
+
+### Breast cancer Xenium
+
+The breast cancer dataset contains 167,780 cells.
+
+Across 12 directional transition scenarios, 10 effect failures were identified among 416 eligible pair-scenario combinations.
+
+For the association between DCIS 2 and proliferating invasive tumor cells, a hypothetical transition from invasive tumor cells to DCIS 2 crossed the depletion threshold at 9.31% source-cell relabelling, corresponding to 1.91% expected global label change.
+
+These results illustrate the importance of transition direction in conditional spatial robustness assessment.
+
+### STHELAR lung cancer Xenium
+
+Empirical validation used 160,448 cells with valid paired reference and SingleR annotations.
+
+Spatially held-out evaluation comprised 380 eligible region-pair observations across 41 regions at a neighborhood radius of 35 micrometres and a minimum absolute effect threshold of 0.25.
+
+| Method | Pooled MAE | Balanced accuracy |
+|---|---:|---:|
 | SpaRobustR | 0.368 | 82.82% |
 | Rate matched | 0.461 | 79.37% |
-| Uniform (target support) | 0.521 | 71.88% |
+| Uniform support | 0.521 | 71.88% |
 | Uniform | 0.539 | 70.87% |
 | No change | 0.607 | 50.00% |
 
-Compared with the rate-matched baseline, the full transition matrix reduced pooled MAE by 20.17%. These are descriptive within-section results; the regions are not independent patients.
+SpaRobustR reduced pooled MAE by 20.17% relative to the source-rate-matched baseline and achieved lower MAE in 36 of 41 held-out regions.
+
+The validation evaluates alternative-annotation spatial scores within one tissue section, rather than generalization across independent patients.
+
+## Reproducibility
+
+The `analysis/` directory contains research scripts and instructions for reproducing development experiments.
+
+Public data sources:
+
+- Breast cancer Xenium: [Zenodo 10076046](https://zenodo.org/records/10076046).
+- STHELAR lung cancer: [BioStudies S-BIAD2146](https://doi.org/10.6019/S-BIAD2146).
+- STHELAR paired annotation metadata: [STHELAR_40x](https://huggingface.co/datasets/FelicieGS/STHELAR_40x).
+
+Raw external datasets are not distributed with the R package.
+
+Manuscript-specific figure scripts, source data and remaining preprocessing steps are being consolidated for the public release.
+
+See [analysis/README.md](analysis/README.md) for the research workflow.
+
+## Software testing
+
+Cross-platform continuous integration checks passed on:
+
+- Ubuntu
+- Windows
+- macOS 15 (Intel)
+
+GitHub Actions: R-CMD-check workflow #4, commit `84dd60c`.
+
+The original package also passed R CMD check on R 4.3.1 / Ubuntu 20.04.6 with manual and vignette checks disabled.
+
+## Scope and limitations
+
+SpaRobustR assumes a fixed spatial graph and independent, class-homogeneous label transitions.
+
+It does not infer true cell identities, actual misclassification rates, uncertainty intervals, segmentation errors or biological causation.
+
+Disagreement between alternative annotation methods should not be interpreted as proof of misclassification.
+
+Breakdown thresholds are conditional on the specified perturbation scenarios, graph and retention criteria.
 
 ## Authors and maintenance
 
 | Author | Role |
-| --- | --- |
-| Wenjuan Kang | Software development, implementation, validation, and primary maintenance |
-| Jiajian Hu | Data updates and co-maintenance |
+|---|---|
+| Wenjuan Kang | First author, co-corresponding author and primary software maintainer |
+| Jiajian Hu | Co-corresponding author and software co-maintainer |
 
-Primary contact: Wenjuan Kang — kwj518@163.com.
+Department of Radiation Oncology, Cancer Hospital, Chinese Academy of Medical Sciences, Beijing, China.
+
+**Corresponding authors**
+
+- Wenjuan Kang: kwj518@163.com
+- Jiajian Hu: mdrhu019@163.com
+
+Wenjuan Kang ORCID: [0000-0002-9727-5005](https://orcid.org/0000-0002-9727-5005).
 
 ## Citation
 
-Software citation metadata are provided in [CITATION.cff](CITATION.cff) in author order. Use `citation("SpaRobustR")` for the installed R package. A final release DOI and manuscript citation will be added when available.
+Associated manuscript:
+
+**Quantifying the robustness of spatial cellular associations to annotation uncertainty with SpaRobustR**
+
+Wenjuan Kang and Jiajian Hu.
+
+Software citation metadata are provided in [CITATION.cff](CITATION.cff).
+
+For the installed R package:
+
+```r
+citation("SpaRobustR")
+```
+
+The permanent software version DOI will be added after the official release.
+
+## Funding
+
+This work was supported by the Natural Science Foundation of Beijing Municipality (grant number 7254409).
 
 ## License
 
-MIT. Copyright (c) 2026 Wenjuan Kang. See [LICENSE.md](LICENSE.md) for the full license text. Public release remains subject to applicable contributor and institutional permissions.
+MIT License.
+
+Copyright (c) 2026 Wenjuan Kang.
+
+See [LICENSE.md](LICENSE.md) for the full license text.
