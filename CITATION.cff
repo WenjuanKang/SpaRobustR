@@ -1,13 +1,21 @@
-cff-version: 1.2.0
-message: "If you use SpaRobustR, please cite the corresponding released software version. This repository is currently a private release candidate."
-title: "SpaRobustR: analytical sensitivity analysis of spatial cellular associations to cell-type label changes"
+cff-version: "1.2.0"
+message: "If you use SpaRobustR, please cite the corresponding released software version."
+title: "SpaRobustR: Robustness of Spatial Cellular Associations to Annotation Uncertainty"
 type: software
 version: "0.1.0"
 authors:
   - given-names: Wenjuan
     family-names: Kang
-    email: kwj518@163.com
+    email: "kwj518@163.com"
+    orcid: "https://orcid.org/0000-0002-9727-5005"
   - given-names: Jiajian
     family-names: Hu
-repository-code: https://github.com/WenjuanKang/SpaRobustR
+    email: "mdrhu019@163.com"
+repository-code: "https://github.com/WenjuanKang/SpaRobustR"
 license: MIT
+keywords:
+  - spatial transcriptomics
+  - annotation uncertainty
+  - spatial associations
+  - sensitivity analysis
+  - robustness
