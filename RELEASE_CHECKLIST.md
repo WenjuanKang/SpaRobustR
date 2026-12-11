@@ -133,7 +133,7 @@
 - [x] Initial software and citation validation report generated.
 - [x] Final citation validation report generated.
 - [x] Public release validation report generated.
-- [ ] Confirm all seven validation reports are available in analysis/validation/.
+- [x] Confirm all seven validation reports are available in analysis/validation/.
 - [ ] Complete and verify the STHELAR Zarr-to-CSV preprocessing workflow.
 - [ ] Verify complete manuscript figure reproduction from raw data.
 - [ ] Finalize supplementary analysis materials.
@@ -460,7 +460,7 @@ Documentation updates after release are maintained separately on the main branch
 - [x] Final citation metadata updated.
 - [x] Final CFF schema validation completed.
 - [x] Public README updated with release and DOI information.
-- [ ] Confirm all validation report links and final documentation changes.
+- [x] Confirm all validation report links and final documentation changes.
 - [ ] Complete remaining research reproduction and permission documentation.
 - [ ] Complete SoftwareX submission.
 
