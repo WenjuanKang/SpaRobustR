@@ -1,0 +1,7 @@
+"Function","Available"
+"sr_simulate",TRUE
+"sr_prepare",TRUE
+"sr_uniform",TRUE
+"sr_fit_transition",TRUE
+"sr_predict",TRUE
+"sr_frontier",TRUE
