@@ -1,21 +1,16 @@
-
 # SpaRobustR: Research reproducibility
 
 ## Associated manuscript
 
 **Quantifying the robustness of spatial cellular associations to annotation uncertainty with SpaRobustR**
 
-Wenjuan Kang and Jiajian Hu.
+Wenjuan Kang and Jiajian Hu. Submitted to SoftwareX as an Original Software Publication on 11 December 2026.
 
-Software version: 0.1.0.
+Software version: 0.1.0. Fixed source: https://github.com/WenjuanKang/SpaRobustR/tree/v0.1.0. Version DOI: https://doi.org/10.5281/zenodo.25077680.
 
 ## Overview
 
-This directory contains the research analysis scripts, numerical validation results, figure-generation workflows and archived source data associated with SpaRobustR.
-
-The research analysis workflows are maintained separately from the core R package.
-
-Historical filenames and directory names are retained to preserve existing analysis dependencies.
+This directory contains selected research analysis scripts, numerical validation results, figure-component workflows and archived source tables. Research workflows are separate from the core R package. Historical filenames and directory names are retained to preserve existing dependencies. Post-release reports and documentation are maintained on main; the v0.1.0 source archive is unchanged.
 
 ## Directory structure
 
@@ -27,77 +22,47 @@ Historical filenames and directory names are retained to preserve existing analy
 | `day7_results/` | Spatially held-out validation |
 | `stage4_matrix_comparison/` | Direct and aggregated matrix comparison |
 | `publication_Bioinformatics_v4/` | Historical figure-generation inputs |
-| `publication_CNS_v2/` | Historical continuous sensitivity curves |
-| `reference_outputs/Figure1/` | Archived outputs for the original composite figure |
-| `FIGURE_MAPPING.md` | Final manuscript figure numbering |
-| `REPRODUCTION_RELEASE.md` | Additional reproducibility documentation |
-| `LOCAL_INPUT_SHA256.txt` | Input-file integrity information |
+| `publication_CNS_v2/` | Historical numerical and figure source tables |
+| `reference_outputs/Figure1/` | Selected archived outputs for the original composite figure |
+| `validation/` | Validation reports |
+| `FIGURE_MAPPING.md` | Final main and supplementary figure numbering |
+| `REPRODUCTION_RELEASE.md` | Research reproduction guide |
+| `LOCAL_INPUT_SHA256.txt` | Prepared input integrity information |
 | `audit_release_tables.R` | Verification of archived numerical results |
 
 ## Software requirements
 
-The core SpaRobustR package requires:
-
-- R >= 4.3.0
-- dbscan
-
-Research analysis and figure-generation workflows may require additional R packages, including readxl, arrow and plotting dependencies specified in individual scripts.
-
-The optional Python verification scripts and PowerShell downloader are research utilities rather than dependencies of the core R package.
+The core SpaRobustR package requires R >= 4.3.0 and dbscan. Research workflows may require readxl, arrow, Matrix, ggplot2, scales and other dependencies specified in individual scripts. Optional Python verification scripts and the PowerShell extraction utility are research utilities, not dependencies of the core R package.
 
 ## Public datasets
 
 ### Breast cancer Xenium
 
-Source:
+Source: https://zenodo.org/records/10076046.
 
-https://zenodo.org/records/10076046
+Obtain the following files and place them in `day2_data/`:
 
-Required input files:
-
-- `xe1_cells.csv.gz`
-- `Cell_Barcode_Type_Matrices.xlsx`
-
-Place these files in `day2_data/`.
-
-Expected MD5 checksums:
-
-| File | MD5 |
+| File | Recorded MD5 |
 |---|---|
-| xe1_cells.csv.gz | 5bbac58bb5edd91bc577603587b6d04e |
-| Cell_Barcode_Type_Matrices.xlsx | 2291b8fe67c0cef5cd1ee0d70559ad75 |
+| `xe1_cells.csv.gz` | `5bbac58bb5edd91bc577603587b6d04e` |
+| `Cell_Barcode_Type_Matrices.xlsx` | `2291b8fe67c0cef5cd1ee0d70559ad75` |
+
+The analysis uses the supervised worksheet `Xenium R1 Fig1-5 (supervised)` and exact cell-ID matching. Prepared inputs are `day2_data/xenium_r1_cells.csv` and `day2_data/xenium_r1_ROI.csv`; see the [reproduction guide](REPRODUCTION_RELEASE.md) for preparation details.
 
 ### STHELAR lung cancer Xenium
 
-Data accession:
+Data accession: https://doi.org/10.6019/S-BIAD2146.
 
-https://doi.org/10.6019/S-BIAD2146
+Paired annotation metadata: https://huggingface.co/datasets/FelicieGS/STHELAR_40x/tree/main/cell_metadata.
 
-Paired annotation metadata:
-
-https://huggingface.co/datasets/FelicieGS/STHELAR_40x/tree/main/cell_metadata
-
-The validation uses the lung_s1 tissue section.
-
-Required standardized input files:
+The analysis uses lung_s1 from the matching SpatialData release. Required prepared files:
 
 - `day6_data/lung_s1_STHELAR_cells.csv.gz`
-- `day6_data/lung_s1_cell_metadata.parquet`
+- `day6_data/lung_s1_cell_metadata.parquet` (or validated CSV representation)
 
-The standardized coordinate table requires:
+The coordinate table requires `cell_id`, `x_centroid`, `y_centroid` and optionally `sthelar_final_label`. Cell identifiers and coordinates correspond to the original STHELAR cell-level table. Raw Xenium identifiers are not interchangeable by assumption. Exact cell-ID matching is required. The extraction utility retrieves Zarr components; array decoding into the coordinate CSV is a separate preprocessing operation.
 
-- cell_id
-- x_centroid
-- y_centroid
-- sthelar_final_label (optional)
-
-Cell identifiers and spatial coordinates must correspond to the cell-level table of the original STHELAR SpatialData object.
-
-Raw Xenium identifiers must not be assumed to be interchangeable with STHELAR identifiers.
-
-Exact cell-ID matching is required.
-
-Raw external datasets are not distributed with this repository.
+Original datasets are not distributed with the core package. See [data licensing](../DATA_LICENSE.md) and [input checksums](LOCAL_INPUT_SHA256.txt).
 
 ## Analysis scripts
 
@@ -112,7 +77,7 @@ Raw external datasets are not distributed with this repository.
 | `06_day4_benchmark.R` | Monte Carlo and runtime benchmarks |
 | `07_day5_value_validation.R` | Directional sensitivity analysis |
 | `08_day6_external_validation.R` | External annotation validation |
-| `09_day6_extract_STHELAR.ps1` | STHELAR data extraction |
+| `09_day6_extract_STHELAR.ps1` | STHELAR component extraction |
 | `09_day7_validation_audit.R` | Spatially held-out validation |
 | `10_stage2_regression.R` | Package regression testing |
 | `12_stage4_matrix_comparison.R` | Direct and aggregated matrix comparison |
@@ -120,9 +85,9 @@ Raw external datasets are not distributed with this repository.
 | `17_SpaRobustR_Bioinformatics_v5.R` | Manuscript figure components |
 | `audit_release_tables.R` | Archived result verification |
 
-## Historical research workflow
+## Research workflow with prepared inputs
 
-Run the scripts from the `analysis/` directory after preparing the required input files.
+Run from `analysis/` in a clean local copy after preparing required inputs and dependencies. Historical scripts can require additional local inputs and can overwrite existing output files.
 
 ```bash
 Rscript 00_test_math.R
@@ -137,64 +102,58 @@ Rscript 08_day6_external_validation.R day6_data/lung_s1_STHELAR_cells.csv.gz day
 Rscript 09_day7_validation_audit.R day6_data/lung_s1_STHELAR_cells.csv.gz day6_data/lung_s1_cell_metadata.parquet
 ```
 
-Additional matrix comparison and figure-generation scripts are provided with the manuscript analysis materials.
-
-See [REPRODUCTION_RELEASE.md](REPRODUCTION_RELEASE.md) for script dependencies and input requirements.
+See [REPRODUCTION_RELEASE.md](REPRODUCTION_RELEASE.md) for matrix comparison and figure-component generation, input requirements and the scope of these workflows.
 
 ## Verification of archived results
 
-From the analysis directory, run:
+From `analysis/`:
 
 ```bash
 Rscript audit_release_tables.R
 ```
 
-This script checks key numerical results against the archived tables.
+The recorded repository audit verified availability of 15 required files. The archived-table script checked denominators, failure counts, regional disagreement and MAE gain, and pooled MAE reduction. The principal manuscript results are:
 
-The principal manuscript results include:
+- 10 effect failures among 416 eligible directional pair-scenario combinations; zero support failures.
+- 9.31% source-cell relabelling and 1.91% expected global label change for the highlighted breast cancer association.
+- 380 eligible region-pair observations across 41 spatially held-out lung regions.
+- Lower MAE in 36 of 41 regions and a 20.17% reduction in pooled MAE relative to the source-rate-matched baseline.
 
-- 10 directional effect failures among 416 eligible pair-scenario combinations.
-- 9.31% source-cell relabelling and 1.91% expected global label change for the selected breast cancer association.
-- 380 eligible region-pair observations across 41 held-out lung cancer regions.
-- Lower MAE in 36 of 41 held-out regions.
-- A 20.17% reduction in pooled MAE relative to the source-rate-matched baseline.
+The audit checks archived tables rather than rerunning the original models. See [validation reports](validation/).
 
-## Manuscript figures
+## Main and supplementary figures
 
-The SoftwareX manuscript contains two main figures.
+The submitted manuscript contains two main figures and Supplementary Figures S1–S5:
 
-- Figure 1: Analytical framework of SpaRobustR.
-- Figure 2: Directional sensitivity and empirical validation.
+| Figure | Content |
+|---|---|
+| Figure 1 | Analytical framework |
+| Figure 2A–C | Breast cancer directional sensitivity |
+| Figure 2D–F | Lung cancer empirical annotation validation |
+| S1 | Numerical accuracy and computational efficiency |
+| S2A–D | Direction-specific sensitivity landscape |
+| S3 | Empirical annotation transitions |
+| S4 | Spatially held-out lung validation results |
+| S5 | Model assumptions and parameter sensitivity |
 
-See [FIGURE_MAPPING.md](FIGURE_MAPPING.md) for the mapping between final manuscript panels and historical analysis files.
+The finalized supplementary document also contains the mathematical derivations, methods and numerical tables. [FIGURE_MAPPING.md](FIGURE_MAPPING.md) links the final numbering to historical source evidence and plotting identifiers. The mapping documents the submitted materials; not every assembled figure or source file is bundled with the public archive.
 
-## Reproducibility status and limitations
+## Reproducibility scope and limitations
 
-Archived numerical results are provided to facilitate result verification.
+The authors confirm that the analyses can be reproduced from the original datasets using the research workflow. The public archive includes selected analysis scripts, derived results and instructions. Original datasets and additional preprocessing inputs are acquired separately. The documented release audits verify software retrieval, installation, functionality and archived numerical results; independent end-to-end raw-data reproduction and pixel-identical assembly of the submitted figures are outside their scope.
 
-Complete regeneration of the figures requires the external spatial datasets and their associated preprocessing steps.
-
-The breast cancer pilot ROI overlaps the full tissue section.
-
-The empirical lung cancer validation uses spatially held-out regions within one tissue section, rather than independent patients.
-
-Alternative annotations are not biological ground truth.
-
-The historical research scripts include development-stage implementations and should be distinguished from the installed package API.
-
-The STHELAR Zarr-to-CSV conversion and complete clean-checkout reproduction require final verification.
+The breast benchmark ROI overlaps the full tissue section. Empirical lung validation uses spatial hold-out within one tissue section, rather than independent patients. Alternative annotations are not biological ground truth. The historical analysis scripts include development-stage implementations and should be distinguished from the installed public package API.
 
 ## Authors and contact
 
-Wenjuan Kang and Jiajian Hu.
+- Wenjuan Kang (primary editorial contact): kwj518@163.com; ORCID: https://orcid.org/0000-0002-9727-5005.
+- Jiajian Hu: mdrhu019@163.com.
 
-Department of Radiation Oncology, Cancer Hospital, Chinese Academy of Medical Sciences, Beijing, China.
+Both authors are corresponding authors and affiliated with:
 
-Corresponding authors:
-
-- Wenjuan Kang: kwj518@163.com
-- Jiajian Hu: mdrhu019@163.com
+1. Department of Radiation Oncology, National Cancer Center/National Clinical Research Center for Cancer/Cancer Hospital, Chinese Academy of Medical Sciences (CAMS) and Peking Union Medical College (PUMC), Beijing 100021, China.
+2. State Key Laboratory of Molecular Oncology, National Cancer Center/National Clinical Research Center for Cancer/Cancer Hospital, Chinese Academy of Medical Sciences (CAMS) and Peking Union Medical College (PUMC), Beijing 100021, China.
 
 ## Funding
 
-Natural Science Foundation of Beijing Municipality (grant number 7254409).
+Natural Science Foundation of Beijing Municipality (grant number 7254409; principal investigator: Wenjuan Kang).
