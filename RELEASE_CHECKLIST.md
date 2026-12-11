@@ -75,12 +75,58 @@
 - [x] Software architecture documented.
 - [x] Historical analysis dependencies documented.
 - [x] Reproducibility scope and limitations documented.
+- [x] Repository downloaded directly from GitHub for verification.
+- [x] All 15 required repository files confirmed to be present.
+- [x] Archived result audit passed from a clean repository download.
+- [x] Figure 2A failure counts verified from archived tables.
+- [x] Figure 2E regional MAE improvement verified from archived tables.
+- [x] Figure 2F pooled MAE reduction verified from archived tables.
+- [x] Repository file availability report generated.
+- [x] Archived numerical result audit report generated.
+- [x] Validation reports archived in analysis/validation/.
 - [ ] Complete and verify the STHELAR Zarr-to-CSV preprocessing workflow.
-- [ ] Run the archived result audit from a clean repository download.
-- [ ] Verify complete manuscript figure reproduction.
+- [ ] Verify complete manuscript figure reproduction from raw data.
 - [ ] Finalize supplementary analysis materials.
 - [ ] Verify data provenance and redistribution permissions.
 - [ ] Remove private paths, credentials and unnecessary intermediate files.
+
+## Repository and archived result audit
+
+Audit date: 2026-12-11.
+
+The repository was downloaded directly from GitHub and
+extracted into a clean temporary directory.
+
+All 15 required files were present. The archived numerical
+verification script completed successfully with exit status 0.
+
+### Audit results
+
+| Audit item | Result | Status |
+|---|---|---|
+| Required repository files | 15/15 | PASS |
+| Breast cancer pair-scenario combinations | 416 | PASS |
+| Directional effect failures | 10 | PASS |
+| Directional support failures | 0 | PASS |
+| Spatially held-out regions | 41 | PASS |
+| Regions with positive MAE gain | 36/41 | PASS |
+| Pooled MAE reduction | 20.1714% | PASS |
+| Audit script exit status | 0 | PASS |
+
+Overall archived result audit: PASS.
+
+### Audit reports
+
+- [Repository file check](analysis/validation/Repository_File_Check.csv)
+- [Archived result audit report](analysis/validation/SpaRobustR_v0.1.0_Release_Audit.txt)
+
+### Scope
+
+The audit verifies the availability of required repository
+files and the consistency of archived numerical results.
+
+It does not constitute complete reproduction from raw
+spatial transcriptomics data or an independent R CMD check.
 
 ## SoftwareX submission preparation
 
@@ -91,6 +137,7 @@
 - [x] Software source-code location documented.
 - [x] Software installation and usage examples documented.
 - [x] Software functionality and limitations documented.
+- [x] Archived manuscript statistics verified.
 - [ ] Finalize the SoftwareX manuscript.
 - [ ] Complete the SoftwareX code metadata table.
 - [ ] Finalize supplementary information.
@@ -103,6 +150,8 @@
 - [x] Software logo added.
 - [x] README updated with manuscript and validation information.
 - [x] Research analysis materials uploaded.
+- [x] Repository file availability audit completed.
+- [x] Archived numerical result audit completed.
 - [ ] Finalize public README and installation instructions.
 - [ ] Review repository files and commit history.
 - [ ] Change repository visibility from private to public.
@@ -134,6 +183,8 @@
 | SpaRobustR pooled MAE | 0.3680 |
 | SpaRobustR balanced accuracy | 82.82% |
 | Pooled MAE reduction versus rate-matched baseline | 20.17% |
+| Repository file availability | 15/15 |
+| Archived result audit | PASS |
 
 ## Release information
 
