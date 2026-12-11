@@ -11,12 +11,18 @@ authors:
     family-names: Kang
     email: "kwj518@163.com"
     orcid: "https://orcid.org/0000-0002-9727-5005"
+    affiliation: "Cancer Hospital, Chinese Academy of Medical Sciences, Beijing, China"
   - given-names: Jiajian
     family-names: Hu
     email: "mdrhu019@163.com"
+    affiliation: "Cancer Hospital, Chinese Academy of Medical Sciences, Beijing, China"
 repository-code: "https://github.com/WenjuanKang/SpaRobustR"
 url: "https://github.com/WenjuanKang/SpaRobustR/releases/tag/v0.1.0"
 license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25077679"
+    description: "Concept DOI representing all released versions of SpaRobustR."
 keywords:
   - spatial transcriptomics
   - annotation uncertainty
