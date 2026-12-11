@@ -1,0 +1,28 @@
+================================================
+SpaRobustR Final Citation Metadata Validation
+================================================
+
+Validation date: 2026-12-11 12:28:52.184791
+R version: R version 4.6.1 (2026-06-24 ucrt)
+cffr version: 1.4.3
+Remote main commit: c701e294475debcae548bb1c01f8efc7b21a017d
+
+Git fetch: PASS
+CFF schema validation: PASS
+Citation metadata verification: PASS
+
+CFF version: 1.2.0
+Software: SpaRobustR
+Software version: 0.1.0
+Release date: 2026-12-11
+Version DOI: 10.5281/zenodo.25077680
+Concept DOI: 10.5281/zenodo.25077679
+First author: Wenjuan Kang
+Second author: Jiajian Hu
+ORCID: 0000-0002-9727-5005
+License: MIT
+
+Overall result:
+FINAL CITATION.CFF VALIDATION: PASS
+
+================================================
