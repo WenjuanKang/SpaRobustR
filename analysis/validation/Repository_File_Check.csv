@@ -1,0 +1,16 @@
+"file","exists"
+"DESCRIPTION",TRUE
+"NAMESPACE",TRUE
+"CITATION.cff",TRUE
+"README.md",TRUE
+"NEWS.md",TRUE
+"SOURCE_CODE.md",TRUE
+"LICENSE",TRUE
+"R/core.R",TRUE
+"R/api.R",TRUE
+"analysis/README.md",TRUE
+"analysis/FIGURE_MAPPING.md",TRUE
+"analysis/REPRODUCTION_RELEASE.md",TRUE
+"analysis/audit_release_tables.R",TRUE
+"analysis/12_stage4_matrix_comparison.R",TRUE
+"analysis/17_SpaRobustR_Bioinformatics_v5.R",TRUE

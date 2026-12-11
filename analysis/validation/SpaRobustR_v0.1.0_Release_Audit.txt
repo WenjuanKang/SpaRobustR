@@ -1,0 +1,53 @@
+============================================================
+SpaRobustR v0.1.0 — Repository and Archived Result Audit
+============================================================
+
+Audit date: 2026-12-11 11:03:59.747349
+R version: R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32
+Repository: WenjuanKang/SpaRobustR
+Input archive: SpaRobustR-main.zip
+Archive MD5: 98fb462cd31af1c26305c209dbc1373c
+
+1. Repository file integrity
+------------------------------------------------------------
+                                       file exists
+                                DESCRIPTION   TRUE
+                                  NAMESPACE   TRUE
+                               CITATION.cff   TRUE
+                                  README.md   TRUE
+                                    NEWS.md   TRUE
+                             SOURCE_CODE.md   TRUE
+                                    LICENSE   TRUE
+                                   R/core.R   TRUE
+                                    R/api.R   TRUE
+                         analysis/README.md   TRUE
+                 analysis/FIGURE_MAPPING.md   TRUE
+           analysis/REPRODUCTION_RELEASE.md   TRUE
+            analysis/audit_release_tables.R   TRUE
+     analysis/12_stage4_matrix_comparison.R   TRUE
+ analysis/17_SpaRobustR_Bioinformatics_v5.R   TRUE
+
+Repository file check: PASS
+
+2. Archived numerical result verification
+------------------------------------------------------------
+Archived table checks passed.
+Breast: 10/416 effect failures; 0 support failures.
+Lung: 36/41 regions with positive MAE gain.
+Pooled MAE reduction: 20.1714%
+
+Audit exit status: 0
+
+3. Overall conclusion
+------------------------------------------------------------
+ARCHIVED RESULT AUDIT: PASS
+
+4. Scope of verification
+------------------------------------------------------------
+This audit verifies repository file availability and
+archived numerical results.
+It does not constitute full reproduction from raw spatial
+transcriptomics data or an independent R CMD check.
+
+============================================================
