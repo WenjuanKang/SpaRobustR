@@ -10,6 +10,7 @@
 - Authors: Wenjuan Kang and Jiajian Hu
 - First author: Wenjuan Kang
 - Corresponding authors: Wenjuan Kang and Jiajian Hu
+- Primary software maintainer: Wenjuan Kang
 - License: MIT
 
 ## Software development
@@ -25,7 +26,17 @@
 - [x] GitHub Actions workflow #11 passed on Ubuntu, Windows and macOS 15 (Apple Silicon ARM64).
 - [x] CI concurrency and macOS runner configuration optimized.
 - [x] Function documentation completed.
-- [ ] Repeat package checks on the final release commit.
+- [x] Clean installation from a downloaded GitHub repository completed.
+- [x] Installed package version 0.1.0 verified.
+- [x] All six exported software functions verified.
+- [x] Spatial simulation successfully tested.
+- [x] Spatial graph preparation successfully tested.
+- [x] Uniform transition matrix successfully tested.
+- [x] Spatial association prediction successfully tested.
+- [x] Empirical transition estimation successfully tested.
+- [x] Directional breakdown analysis successfully tested.
+- [x] Software installation, functionality and citation validation checks passed (10/10).
+- [ ] Repeat R CMD check on the final release commit.
 
 ## Research validation
 
@@ -54,9 +65,9 @@
 - [x] Funding information confirmed: grant 7254409.
 - [x] DESCRIPTION updated.
 - [x] CITATION.cff updated.
+- [x] CITATION.cff successfully validated against the official schema using cffr.
 - [x] MIT license files prepared.
 - [x] NEWS.md added.
-- [ ] Validate CITATION.cff against the official schema.
 - [ ] Confirm contributor consent and institutional release permissions.
 
 ## Research reproducibility
@@ -83,7 +94,11 @@
 - [x] Figure 2F pooled MAE reduction verified from archived tables.
 - [x] Repository file availability report generated.
 - [x] Archived numerical result audit report generated.
-- [x] Validation reports archived in analysis/validation/.
+- [x] Clean software installation completed.
+- [x] Software functionality validation report generated.
+- [x] Exported function verification report generated.
+- [x] Software and citation validation report generated.
+- [ ] Confirm all five validation reports are archived in analysis/validation/.
 - [ ] Complete and verify the STHELAR Zarr-to-CSV preprocessing workflow.
 - [ ] Verify complete manuscript figure reproduction from raw data.
 - [ ] Finalize supplementary analysis materials.
@@ -128,6 +143,106 @@ files and the consistency of archived numerical results.
 It does not constitute complete reproduction from raw
 spatial transcriptomics data or an independent R CMD check.
 
+## Software installation and functionality validation
+
+Validation date: 2026-12-11.
+
+SpaRobustR v0.1.0 was successfully installed into an
+isolated temporary R library from a downloaded GitHub
+repository snapshot.
+
+The installed package was successfully loaded, and all
+six exported software functions were verified.
+
+Basic software functionality was evaluated using simulated
+spatial data and paired annotation examples.
+
+The CITATION.cff file was successfully validated against
+the Citation File Format schema using the R package cffr.
+
+### Validation results
+
+| Validation item | Result | Status |
+|---|---|---|
+| Clean installation | Successfully installed | PASS |
+| Installed package version | 0.1.0 | PASS |
+| Exported software functions | 6/6 | PASS |
+| Spatial simulation | 5,000 cells | PASS |
+| Spatial graph preparation | Radius = 35 | PASS |
+| Uniform transition matrix | p = 0.10 | PASS |
+| Spatial association prediction | Score matrix returned | PASS |
+| Empirical transition estimation | Transition matrix returned | PASS |
+| Directional breakdown analysis | Frontier results returned | PASS |
+| CITATION.cff schema validation | Valid | PASS |
+
+Overall software and citation validation: 10/10 checks passed.
+
+### Exported software functions
+
+| Function | Status |
+|---|---|
+| sr_simulate() | PASS |
+| sr_prepare() | PASS |
+| sr_uniform() | PASS |
+| sr_fit_transition() | PASS |
+| sr_predict() | PASS |
+| sr_frontier() | PASS |
+
+### Validation reports
+
+- [Software functionality validation](analysis/validation/Software_Functionality_Validation.csv)
+- [Exported function check](analysis/validation/Exported_Function_Check.csv)
+- [Software validation report](analysis/validation/SpaRobustR_Software_Validation.txt)
+
+### Installation environment
+
+The installation was performed on Windows using an isolated
+temporary R library.
+
+SpaRobustR was successfully installed from source.
+Required external dependencies were installed as Windows
+binary packages.
+
+The Rtools availability warning did not prevent successful
+package installation, loading or functionality testing.
+
+### Scope
+
+These tests verify software installation, basic functionality,
+exported functions and citation metadata.
+
+They do not replace complete raw-data reproduction,
+comprehensive numerical validation or R CMD check on
+the final release commit.
+
+## Cross-platform continuous integration
+
+SpaRobustR has been successfully tested using GitHub Actions
+across multiple operating systems and hardware architectures.
+
+| Platform | Architecture | Workflow | Status |
+|---|---|---|---|
+| Ubuntu Linux | x86_64 | #4 and #11 | PASS |
+| Windows | x86_64 | #4 and #11 | PASS |
+| macOS 15 | Intel x86_64 | #4 | PASS |
+| macOS 15 | Apple Silicon ARM64 | #11 | PASS |
+
+The original package also passed R CMD check on
+R 4.3.1 / Ubuntu 20.04.6 with manual and vignette
+checks disabled.
+
+The macOS runner configuration was subsequently updated
+to address hosted runner allocation failures.
+
+Workflow #11 successfully completed package checks on
+Ubuntu, Windows and macOS 15 (Apple Silicon ARM64).
+
+Historical CI results refer to their respective repository
+commits and do not replace testing of the final release.
+
+See [GitHub Actions](https://github.com/WenjuanKang/SpaRobustR/actions)
+for continuous integration records.
+
 ## SoftwareX submission preparation
 
 - [x] Manuscript title finalized.
@@ -138,6 +253,9 @@ spatial transcriptomics data or an independent R CMD check.
 - [x] Software installation and usage examples documented.
 - [x] Software functionality and limitations documented.
 - [x] Archived manuscript statistics verified.
+- [x] Software installation independently tested.
+- [x] Basic software functionality verified.
+- [x] Software citation metadata validated.
 - [ ] Finalize the SoftwareX manuscript.
 - [ ] Complete the SoftwareX code metadata table.
 - [ ] Finalize supplementary information.
@@ -152,8 +270,14 @@ spatial transcriptomics data or an independent R CMD check.
 - [x] Research analysis materials uploaded.
 - [x] Repository file availability audit completed.
 - [x] Archived numerical result audit completed.
+- [x] Clean software installation completed.
+- [x] Basic functionality validation completed.
+- [x] CITATION.cff schema validation completed.
 - [ ] Finalize public README and installation instructions.
 - [ ] Review repository files and commit history.
+- [ ] Confirm institutional and contributor release permissions.
+- [ ] Confirm external data redistribution permissions.
+- [ ] Complete final release commit checks.
 - [ ] Change repository visibility from private to public.
 - [ ] Enable Zenodo GitHub integration.
 - [ ] Publish GitHub release v0.1.0.
@@ -184,26 +308,55 @@ spatial transcriptomics data or an independent R CMD check.
 | SpaRobustR balanced accuracy | 82.82% |
 | Pooled MAE reduction versus rate-matched baseline | 20.17% |
 | Repository file availability | 15/15 |
-| Archived result audit | PASS |
+| Archived numerical result audit | PASS |
+| Clean software installation | PASS |
+| Installed software version | 0.1.0 |
+| Exported function verification | 6/6 |
+| Software and citation validation | 10/10 |
+| CITATION.cff schema validation | PASS |
 
 ## Release information
 
 - Version: v0.1.0
 - Repository: https://github.com/WenjuanKang/SpaRobustR
+- Version control system: Git
+- Programming language: R
+- Minimum R version: 4.3.0
+- Core external dependency: dbscan
 - License: MIT
 - Release date: Pending
 - Zenodo version DOI: Pending
 
-## Contact
+## Authors and contact
 
-Wenjuan Kang: kwj518@163.com
+### Wenjuan Kang
 
-Jiajian Hu: mdrhu019@163.com
+First author, co-corresponding author and primary
+software maintainer.
+
+Email: kwj518@163.com
+
+ORCID: https://orcid.org/0000-0002-9727-5005
+
+### Jiajian Hu
+
+Second author, co-corresponding author and software
+co-maintainer.
+
+Email: mdrhu019@163.com
+
+### Affiliation
 
 Department of Radiation Oncology, Cancer Hospital,
 Chinese Academy of Medical Sciences, Beijing, China.
 
 ## Funding
 
-Natural Science Foundation of Beijing Municipality
-(grant number 7254409).
+This work was supported by the Natural Science Foundation
+of Beijing Municipality (grant number 7254409).
+
+## License
+
+MIT License.
+
+See [LICENSE.md](LICENSE.md) for the full license text.
