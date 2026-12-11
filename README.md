@@ -178,17 +178,26 @@ Manuscript-specific figure scripts, source data and remaining preprocessing step
 
 See [analysis/README.md](analysis/README.md) for the research workflow.
 
+
 ## Software testing
 
-Cross-platform continuous integration checks passed on:
+SpaRobustR has been successfully tested using GitHub Actions across multiple operating systems and hardware architectures.
 
-- Ubuntu
-- Windows
-- macOS 15 (Intel)
+| Platform | Architecture | Workflow | Status |
+|---|---|---|---|
+| Ubuntu Linux | x86_64 | #4 and #11 | Passed |
+| Windows | x86_64 | #4 and #11 | Passed |
+| macOS 15 | Intel x86_64 | #4 | Passed |
+| macOS 15 | Apple Silicon ARM64 | #11 | Passed |
 
-GitHub Actions: R-CMD-check workflow #4, commit `84dd60c`.
+The latest cross-platform R package checks passed in workflow #11 on Ubuntu, Windows and macOS 15 (Apple Silicon ARM64).
 
 The original package also passed R CMD check on R 4.3.1 / Ubuntu 20.04.6 with manual and vignette checks disabled.
+
+Core mathematical tests and regression against 72,390 previously computed ROI records were completed during software development.
+
+See [GitHub Actions](https://github.com/WenjuanKang/SpaRobustR/actions) for continuous integration results.
+
 
 ## Scope and limitations
 
