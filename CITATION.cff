@@ -1,8 +1,11 @@
+
 cff-version: "1.2.0"
 message: "If you use SpaRobustR, please cite the corresponding released software version."
 title: "SpaRobustR: Robustness of Spatial Cellular Associations to Annotation Uncertainty"
 type: software
 version: "0.1.0"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25077680"
 authors:
   - given-names: Wenjuan
     family-names: Kang
@@ -12,6 +15,7 @@ authors:
     family-names: Hu
     email: "mdrhu019@163.com"
 repository-code: "https://github.com/WenjuanKang/SpaRobustR"
+url: "https://github.com/WenjuanKang/SpaRobustR/releases/tag/v0.1.0"
 license: MIT
 keywords:
   - spatial transcriptomics
