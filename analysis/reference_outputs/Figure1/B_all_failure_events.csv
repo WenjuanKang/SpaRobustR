@@ -1,0 +1,21 @@
+"dataset","source","target","type_a","type_b","third_party","original_score","original_expected","retained_fraction","effect_cutoff","source_rate_cap","global_rate_cap","effect_failure_source","effect_failure_global","support_failure_source","support_failure_global","first_source","first_global","failure","direction","pair","label","highlight"
+"Full_section","DCIS_2","Invasive_Tumor","DCIS_2","Invasive_Tumor",FALSE,-0.749860814193419,60967.8576842346,0,0.25,0.2,0.0139265705089999,0.0840641254687735,0.00585362485309143,,,0.0840641254687735,0.00585362485309143,"Effect","DCIS 2 → Invasive","DCIS 2 / Invasive","DCIS 2 / Invasive
+DCIS 2 → Invasive",FALSE
+"Full_section","DCIS_1","DCIS_2","DCIS_2","Unlabeled",TRUE,0.269881359099758,15171.9047719481,0,0.25,0.2,0.0154046966265348,0.0186820817477959,0.00143895900838459,,,0.0186820817477959,0.00143895900838459,"Effect","DCIS 1 → DCIS 2","DCIS 2 / Unlabeled","DCIS 2 / Unlabeled
+DCIS 1 → DCIS 2",FALSE
+"Full_section","Macrophages_1","Macrophages_2","Endothelial","Macrophages_2",TRUE,0.264992505350717,2201.92539275304,0,0.25,0.2,0.0133198235784957,0.0546096975053569,0.00363695768223184,,,0.0546096975053569,0.00363695768223184,"Effect","MAC1 → MAC2","Endothelial / MAC2","Endothelial / MAC2
+MAC1 → MAC2",FALSE
+"Full_section","Macrophages_1","Macrophages_2","Macrophages_2","T_Cell_&_Tumor_Hybrid",TRUE,-1.47278101170451,145.217115253783,0,0.25,0.2,0.0133198235784957,0.17649468867918,0.0117543905787409,,,0.17649468867918,0.0117543905787409,"Effect","MAC1 → MAC2","MAC2 / T/tumor hybrid","MAC2 / T/tumor hybrid
+MAC1 → MAC2",FALSE
+"Full_section","Macrophages_1","Macrophages_2","Macrophages_2","Unlabeled",TRUE,-0.486642360359662,2108.9765770473,0,0.25,0.2,0.0133198235784957,0.0709767297872151,0.00472698759472131,,,0.0709767297872151,0.00472698759472131,"Effect","MAC1 → MAC2","MAC2 / Unlabeled","MAC2 / Unlabeled
+MAC1 → MAC2",FALSE
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","Invasive_Tumor",FALSE,-0.749860814193419,60967.8576842346,0,0.25,0.2,0.0409750864226964,0.0341092860044799,0.00698815470925016,,,0.0341092860044799,0.00698815470925016,"Effect","Invasive → DCIS 2","DCIS 2 / Invasive","DCIS 2 / Invasive
+Invasive → DCIS 2",FALSE
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","Myoepi_KRT15+",TRUE,0.659904065411621,5072.67332800695,0,0.25,0.2,0.0409750864226964,0.120047524653842,0.0245947884876097,,,0.120047524653842,0.0245947884876097,"Effect","Invasive → DCIS 2","DCIS 2 / ME KRT15+","DCIS 2 / ME KRT15+
+Invasive → DCIS 2",FALSE
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","Prolif_Invasive_Tumor",TRUE,-2.48449508773589,6695.57406056861,0,0.25,0.2,0.0409750864226964,0.0931429507234044,0.0190827022777822,,,0.0931429507234044,0.0190827022777822,"Effect","Invasive → DCIS 2","DCIS 2 / Prolif. inv.","DCIS 2 / Prolif. inv.
+Invasive → DCIS 2",TRUE
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","T_Cell_&_Tumor_Hybrid",TRUE,-1.00856532053837,1044.68691964898,0,0.25,0.2,0.0409750864226964,0.100717558532426,0.0206345533257457,,,0.100717558532426,0.0206345533257457,"Effect","Invasive → DCIS 2","DCIS 2 / T/tumor hybrid","DCIS 2 / T/tumor hybrid
+Invasive → DCIS 2",FALSE
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","Unlabeled",TRUE,0.269881359099758,15171.9047719481,0,0.25,0.2,0.0409750864226964,0.00816857469687425,0.00167354027077337,,,0.00816857469687425,0.00167354027077337,"Effect","Invasive → DCIS 2","DCIS 2 / Unlabeled","DCIS 2 / Unlabeled
+Invasive → DCIS 2",FALSE

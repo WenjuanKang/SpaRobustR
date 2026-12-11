@@ -1,0 +1,13 @@
+"direction","failed","tested","rate"
+"CD4+ T Cells → CD8+ T Cells",0,34,0
+"CD8+ T Cells → CD4+ T Cells",0,34,0
+"DCIS 1 → DCIS 2",1,36,0.0277777777777778
+"DCIS 2 → DCIS 1",0,36,0
+"DCIS 2 → Invasive",1,36,0.0277777777777778
+"Invasive → DCIS 2",5,36,0.138888888888889
+"Invasive → Prolif. inv.",0,37,0
+"MAC1 → MAC2",3,30,0.1
+"MAC2 → MAC1",0,30,0
+"ME ACTA2+ → ME KRT15+",0,35,0
+"ME KRT15+ → ME ACTA2+",0,35,0
+"Prolif. inv. → Invasive",0,37,0

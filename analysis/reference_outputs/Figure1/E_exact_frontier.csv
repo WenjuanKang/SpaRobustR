@@ -1,0 +1,2 @@
+"dataset","source","target","type_a","type_b","third_party","original_score","original_expected","retained_fraction","effect_cutoff","source_rate_cap","global_rate_cap","effect_failure_source","effect_failure_global","support_failure_source","support_failure_global"
+"Full_section","Invasive_Tumor","DCIS_2","DCIS_2","Prolif_Invasive_Tumor",TRUE,-2.48449508773589,6695.57406056861,0,0.25,0.2,0.0409750864226964,0.0931429507234044,0.0190827022777822,,

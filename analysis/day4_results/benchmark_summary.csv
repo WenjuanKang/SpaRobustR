@@ -1,0 +1,6 @@
+"dataset","scenario","n_cells","n_types","directed_edges","n_levels","MC_reps","analytic_median_s","MC_median_s","median_speedup"
+"Xenium_ROI","Invasive_Tumor -> DCIS_2",8052,20,279258,4,100,0.000140000000000029,2.383,17728.5714285678
+"simulation_100000","uniform",100000,3,1912866,4,100,2.4999999999995e-05,18.349,746760.000000149
+"simulation_20000","uniform",20000,3,379102,4,100,1.99999999999978e-05,3.644,172200.000000019
+"simulation_5000","uniform",5000,3,93168,4,100,2e-05,0.861,41250
+"Xenium_ROI","uniform",8052,20,279258,4,100,0.000125000000000028,2.35600000000001,18423.9999999958
