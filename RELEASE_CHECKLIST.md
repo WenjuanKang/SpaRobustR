@@ -1,28 +1,47 @@
 
 # SpaRobustR v0.1.0 Release Checklist
 
+## Manuscript information
+
+- Title: Quantifying the robustness of spatial cellular associations to annotation uncertainty with SpaRobustR
+- Target journal: SoftwareX
+- Article type: Original Software Publication
+- Software version: 0.1.0
+- Authors: Wenjuan Kang and Jiajian Hu
+- First author: Wenjuan Kang
+- Corresponding authors: Wenjuan Kang and Jiajian Hu
+- License: MIT
+
 ## Software development
 
 - [x] Core analytical propagation implemented.
 - [x] Directional and uniform breakdown analysis implemented.
 - [x] Empirical transition-matrix estimation implemented.
+- [x] Spatial association prediction implemented.
 - [x] Core mathematical tests passed.
 - [x] Regression against 72,390 ROI records passed.
 - [x] Original R CMD check completed successfully.
-- [x] Cross-platform GitHub Actions workflow #4 passed on Ubuntu, Windows and macOS 15 (Intel).
-- [x] Repeat package checks after final release preparation.
+- [x] GitHub Actions workflow #4 passed on Ubuntu, Windows and macOS 15 (Intel).
+- [x] GitHub Actions workflow #11 passed on Ubuntu, Windows and macOS 15 (Apple Silicon ARM64).
+- [x] CI concurrency and macOS runner configuration optimized.
+- [x] Function documentation completed.
+- [ ] Repeat package checks on the final release commit.
 
 ## Research validation
 
 - [x] Monte Carlo validation completed.
 - [x] Direct versus aggregated matrix comparison completed.
+- [x] Computational efficiency benchmarking completed.
 - [x] Breast cancer directional sensitivity analysis completed.
 - [x] STHELAR spatial hold-out validation completed.
-- [x] Main Figure 1 finalized.
-- [x] Figure 1B denominator and failure counts audited.
-- [x] Figure 1F MAE gain definition audited.
-- [x] Figure 1G pooled performance audited.
-- [x] Consolidate final supplementary figures and tables.
+- [x] Main Figure 1 finalized: analytical framework.
+- [x] Main Figure 2 finalized: illustrative examples and empirical validation.
+- [x] Figure 2A denominator and failure counts audited.
+- [x] Figure 2C directional breakdown threshold audited.
+- [x] Figure 2E MAE gain definition audited.
+- [x] Figure 2F pooled performance audited.
+- [x] Final manuscript figure mapping documented.
+- [ ] Consolidate final supplementary figures and tables.
 
 ## Authorship and metadata
 
@@ -30,32 +49,110 @@
 - [x] First author confirmed: Wenjuan Kang.
 - [x] Co-corresponding authors confirmed: Wenjuan Kang and Jiajian Hu.
 - [x] Primary software maintainer confirmed: Wenjuan Kang.
+- [x] Author contact information updated.
+- [x] ORCID information added for Wenjuan Kang.
 - [x] Funding information confirmed: grant 7254409.
+- [x] DESCRIPTION updated.
+- [x] CITATION.cff updated.
 - [x] MIT license files prepared.
-- [x] Verify updated DESCRIPTION and CITATION.cff after commit.
-- [x] Validate CITATION.cff against the official schema.
-- [x] Confirm contributor consent and institutional release permissions.
+- [x] NEWS.md added.
+- [ ] Validate CITATION.cff against the official schema.
+- [ ] Confirm contributor consent and institutional release permissions.
 
-## Reproducibility
+## Research reproducibility
 
 - [x] Historical analysis scripts included.
-- [x] Complete STHELAR Zarr-to-CSV preprocessing workflow.
-- [x] Add final numerical matrix comparison script.
-- [x] Add manuscript-specific figure scripts.
-- [x] Add verified and redistributable figure source data.
-- [x] Add supplementary analysis scripts and source data.
-- [x] Verify data provenance and redistribution permissions.
-- [x] Verify reproducibility from a clean repository checkout.
-- [x] Remove private paths, credentials and unnecessary intermediate files.
+- [x] Numerical matrix comparison script added.
+- [x] Manuscript figure-generation scripts added.
+- [x] Archived numerical results uploaded.
+- [x] Archived result verification script added.
+- [x] Input-file integrity information documented.
+- [x] Public dataset sources documented.
+- [x] Analysis README updated.
+- [x] REPRODUCTION_RELEASE.md added.
+- [x] FIGURE_MAPPING.md added.
+- [x] SOURCE_CODE.md added.
+- [x] Software architecture documented.
+- [x] Historical analysis dependencies documented.
+- [x] Reproducibility scope and limitations documented.
+- [ ] Complete and verify the STHELAR Zarr-to-CSV preprocessing workflow.
+- [ ] Run the archived result audit from a clean repository download.
+- [ ] Verify complete manuscript figure reproduction.
+- [ ] Finalize supplementary analysis materials.
+- [ ] Verify data provenance and redistribution permissions.
+- [ ] Remove private paths, credentials and unnecessary intermediate files.
+
+## SoftwareX submission preparation
+
+- [x] Manuscript title finalized.
+- [x] SoftwareX selected as the target journal.
+- [x] Original Software Publication selected as the article type.
+- [x] Main figures reorganized into two figures.
+- [x] Software source-code location documented.
+- [x] Software installation and usage examples documented.
+- [x] Software functionality and limitations documented.
+- [ ] Finalize the SoftwareX manuscript.
+- [ ] Complete the SoftwareX code metadata table.
+- [ ] Finalize supplementary information.
+- [ ] Finalize the cover letter.
 
 ## Public release
 
-- [x] Finalize README and installation instructions.
-- [x] Review repository files and commit history.
-- [x] Change repository visibility from private to public.
-- [x] Enable Zenodo GitHub integration.
-- [x] Publish GitHub release v0.1.0.
-- [x] Confirm Zenodo archival record and version DOI.
-- [x] Verify public installation from release tag.
-- [x] Add DOI to README and citation metadata.
-- [x] Update manuscript software availability statement.
+- [x] Repository structure established.
+- [x] Package source code and documentation uploaded.
+- [x] Software logo added.
+- [x] README updated with manuscript and validation information.
+- [x] Research analysis materials uploaded.
+- [ ] Finalize public README and installation instructions.
+- [ ] Review repository files and commit history.
+- [ ] Change repository visibility from private to public.
+- [ ] Enable Zenodo GitHub integration.
+- [ ] Publish GitHub release v0.1.0.
+- [ ] Confirm Zenodo archival record and version DOI.
+- [ ] Verify public installation from the release tag.
+- [ ] Add DOI to README and citation metadata.
+- [ ] Update manuscript software availability statement.
+- [ ] Complete SoftwareX submission.
+
+## Key validation results
+
+| Validation item | Result |
+|---|---|
+| Maximum simulated dataset size | 100,000 cells |
+| Maximum direct versus aggregated score discrepancy | 1.87e-13 |
+| ROI regression records | 72,390 |
+| Breast cancer Xenium cells | 167,780 |
+| Eligible directional pair-scenario combinations | 416 |
+| Directional effect failures | 10 |
+| Directional support failures | 0 |
+| Selected source-cell breakdown threshold | 9.31% |
+| Expected global label change at breakdown | 1.91% |
+| Lung cancer cells with valid paired annotations | 160,448 |
+| Eligible held-out region-pair observations | 380 |
+| Spatially held-out regions | 41 |
+| Regions with lower MAE | 36 |
+| SpaRobustR pooled MAE | 0.3680 |
+| SpaRobustR balanced accuracy | 82.82% |
+| Pooled MAE reduction versus rate-matched baseline | 20.17% |
+
+## Release information
+
+- Version: v0.1.0
+- Repository: https://github.com/WenjuanKang/SpaRobustR
+- License: MIT
+- Release date: Pending
+- Zenodo version DOI: Pending
+
+## Contact
+
+Wenjuan Kang: kwj518@163.com
+
+Jiajian Hu: mdrhu019@163.com
+
+Department of Radiation Oncology, Cancer Hospital,
+Chinese Academy of Medical Sciences, Beijing, China.
+
+## Funding
+
+Natural Science Foundation of Beijing Municipality
+(grant number 7254409).
