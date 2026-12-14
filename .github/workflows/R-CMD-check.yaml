@@ -22,7 +22,7 @@ jobs:
 
     name: check (${{ matrix.os }})
 
-    timeout-minutes: 60
+    timeout-minutes: 30
 
     strategy:
       fail-fast: false
@@ -30,13 +30,11 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-15-intel
+          - macos-15
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: "yes"
-      HOMEBREW_NO_AUTO_UPDATE: "1"
-      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
 
     steps:
       - name: Checkout repository
